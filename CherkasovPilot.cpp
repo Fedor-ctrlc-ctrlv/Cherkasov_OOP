@@ -1,50 +1,33 @@
 ﻿#include "CherkasovPilot.h"
 #include "utilities.h"
 #include <locale>
-using namespace std;
+#include <iostream>
 CherkasovPilot::CherkasovPilot() : firstName(L""), lastName(L""), team(L""), age(0), wins(0) {}
 
 CherkasovPilot::~CherkasovPilot() {}
 
 void CherkasovPilot::readFromConsole() {
-    wcout << L"\nВвод данных пилота" << endl;
+    std::wcout << L"\nВвод данных пилота" << std::endl;
 
-    wcout << L"Имя: ";
+    std::wcout << L"Имя: ";
     firstName = GetNonEmptyString();
 
-    wcout << L"Фамилия: ";
+    std::wcout << L"Фамилия: ";
     lastName = GetNonEmptyString();
 
-    wcout << L"Команда: ";
+    std::wcout << L"Команда: ";
     team = GetNonEmptyString();
 
-    wcout << L"Возраст (18-60): ";
+    std::wcout << L"Возраст (18-60): ";
     age = GetCorrectNumber(18, 60);
 
-    wcout << L"Количество побед (0-200): ";
+    std::wcout << L"Количество побед: ";
     wins = GetCorrectNumber(0, 200);
 }
 
 void CherkasovPilot::displayToConsole() const {
-    wcout << L"Пилот: " << firstName << L" " << lastName << endl;
-    wcout << L"Команда: " << team << endl;
-    wcout << L"Возраст: " << age << L" лет" << endl;
-    wcout << L"Победы: " << wins << endl;
-}
-
-void CherkasovPilot::readFromFile(wifstream& inFile) {
-    getline(inFile, firstName);
-    getline(inFile, lastName);
-    getline(inFile, team);
-    inFile >> age;
-    inFile >> wins;
-    inFile.ignore();
-}
-
-void CherkasovPilot::writeToFile(wofstream& outFile) const {
-    outFile << firstName << endl;
-    outFile << lastName << endl;
-    outFile << team << endl;
-    outFile << age << endl;
-    outFile << wins << endl;
+    std::wcout << L"Пилот: " << firstName << L" " << lastName << std::endl;
+    std::wcout << L"Команда: " << team << std::endl;
+    std::wcout << L"Возраст: " << age << L" лет" << std::endl;
+    std::wcout << L"Победы: " << wins << std::endl;
 }

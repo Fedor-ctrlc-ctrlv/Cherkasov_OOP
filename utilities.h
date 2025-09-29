@@ -9,3 +9,4 @@ T GetCorrectNumber(T min, T max);
 
 std::wstring GetNonEmptyString();
 std::wstring GetFileName(const std::wstring& prompt);
+

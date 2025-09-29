@@ -6,28 +6,29 @@
 using namespace std;
 
 void setupLocale() {
-    setlocale(LC_ALL, "rus");
+    setlocale(LC_ALL, "rus_rus.866");
     locale::global(locale("rus_rus.866"));
     wcin.imbue(locale("rus_rus.866"));
     wcout.imbue(locale("rus_rus.866"));
 }
 
 void displayMenu() {
-    wcout << L"\nКАРТОТЕКА ПИЛОТОВ ФОРМУЛЫ-1" << endl;
+    wcout << L"\nКАРТОТЕКА ПИЛОТОВ И МЕНЕДЖЕРОВ Ф1" << endl;
     wcout << L"1. Добавить пилота" << endl;
-    wcout << L"2. Показать всех пилотов" << endl;
-    wcout << L"3. Сохранить в файл" << endl;
-    wcout << L"4. Загрузить из файла" << endl;
-    wcout << L"5. Очистить картотеку" << endl;
-    wcout << L"6. Выход" << endl;
-    wcout << L"Выберите действие (1-6): ";
+    wcout << L"2. Добавить менеджера" << endl;
+    wcout << L"3. Показать все записи" << endl;
+    wcout << L"4. Сохранить в файл" << endl;
+    wcout << L"5. Загрузить из файла" << endl;
+    wcout << L"6. Очистить картотеку" << endl;
+    wcout << L"7. Выход" << endl;
+    wcout << L"Выберите действие (1-7): ";
 }
 
 int displayMenuWithValidation() {
     int choice;
     while (true) {
         displayMenu();
-        choice = GetCorrectNumber(1, 6);
+        choice = GetCorrectNumber(1, 7);
         return choice;
     }
 }
@@ -38,8 +39,7 @@ int main() {
     CherkasovF1Pilots pilotsDatabase;
     int choice = 0;
 
-    wcout << L"Добро пожаловать в картотеку пилотов Ф1!" << endl;
-    wcout << L"Разработано: Черкасов" << endl;
+    wcout << L"Добро пожаловать в картотеку пилотов и менеджеров Ф1!" << endl;
 
     while (true) {
         choice = displayMenuWithValidation();
@@ -49,22 +49,25 @@ int main() {
             pilotsDatabase.addPilot();
             break;
         case 2:
+            pilotsDatabase.addManager();
+            break;
+        case 3:
             pilotsDatabase.displayAllPilots();
             break;
-        case 3: {
+        case 4: {
             wstring filename = GetFileName(L"Введите имя файла для сохранения: ");
             pilotsDatabase.writeToFile(filename);
             break;
         }
-        case 4: {
+        case 5: {
             wstring filename = GetFileName(L"Введите имя файла для загрузки: ");
             pilotsDatabase.readFromFile(filename);
             break;
         }
-        case 5:
+        case 6:
             pilotsDatabase.clearAll();
             break;
-        case 6:
+        case 7:
             wcout << L"Выход из программы. До свидания!" << endl;
             return 0;
         default:
